@@ -4,7 +4,7 @@
 <h2>Home</h2>
 <img src="static/bats_only.png" alt="Image of painted sign that says 'Bats only beyond this point.'" class="image">
     {% for message in messages %}
-    <article data-message-id="{{message_id}}">
+    <article data-message-id="{{message['message_id']}}">
         <p>{{message['message']}} </p>
         <p>
             --{{message['author']}} ({{message['author_age']}}),
