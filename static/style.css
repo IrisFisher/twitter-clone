@@ -1,0 +1,9 @@
+/* Add shared styles for your message board. */
+* {
+    font-family: helvetica;
+}
+
+img {
+    width: 30%; 
+    height: 30%;
+}
