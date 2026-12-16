@@ -5,7 +5,7 @@
 <form action="/create_user" method="post">
     <label>Username <input name="username" type="text"></label>
     <label>Password <input name="password" type="password"></label>
-    <label>Confirm password <input name="repassword" type="password"></label>
+    <label>Confirm password <input name="confirm" type="password"></label>
     <article id="errors">
     {% if user_in_use == True %}
         <p>Sorry, that username is already taken. Please try another username.</p>
@@ -17,7 +17,7 @@
         <p> </p>
     {% endif %}
     </article>
-    <button name="confirm" type="submit">Sign up</button>
+    <button type="submit">Sign up</button>
 </form>
 {% if bad_credentials == True %}
 <p>Incorrect username or password.</p>

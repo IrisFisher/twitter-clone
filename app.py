@@ -116,16 +116,16 @@ def create_app(database_path="social.db"):
     
     
     @app.post('/create_user', response_class=HTMLResponse)
-    def login(request: Request, username: str = Form(''), password: str = Form(''), repassword: str = Form('')):
+    def login(request: Request, username: str = Form(''), password: str = Form(''), confirm: str = Form('')):
         with connect(request) as db:
             if db.execute("SELECT username FROM users WHERE username = ?",[username]).fetchall():
                 return templates.TemplateResponse(
                     request=request, name='create_user.html', context={'user_in_use': True}) 
-        if not (username or password or repassword):
+        if not (username or password or confirm):
             return templates.TemplateResponse(
                 request=request, name='create_user.html', context={'field_not_filled': True}
             )
-        if not password == repassword:
+        if not password == confirm:
             return templates.TemplateResponse(
                 request=request, name='create_user.html', context={'passwords_dont_match': True}
             )
