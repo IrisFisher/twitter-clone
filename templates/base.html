@@ -10,16 +10,18 @@
 <div class="topnav" id="myTopnav">
   <h1>Twitter Clone</h1>
   <ul>
-  <li><a href="/">Home</a></li>
-  <li class="right"><a href="/create_user">Create User</a></li>  
+  <li class="pink_button"><a href="/">Home</a></li>
+  {% if logged_in == True %}
+  <li class="pink_button"><a href="/create_message">Post</a></li>
+  {% endif %}
+  <li class="right pink_button"><a href="/create_user">Create User</a></li>  
 
   {% if logged_in == True %}
-    <li class="right" id="logout"><a href="/logout">Log out</a></li>
+    <li class="right pink_button" id="logout"><a href="/logout">Log out</a></li>
   {% else %}
-    <li class="right" id="login"><a href="/login">Log in</a></li>
+    <li class="right pink_button" id="login"><a href="/login">Log in</a></li>
   {% endif %}
   </ul>
-
 </div>
   {% block content %}{% endblock %}
 </body>

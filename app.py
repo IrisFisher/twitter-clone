@@ -136,6 +136,19 @@ def create_app(database_path="social.db"):
         response = RedirectResponse('/login', status_code=303)
         return(response)
 
+    @app.get('/create_message', response_class=HTMLResponse)
+    def login_form(request: Request):
+        token = request.cookies.get('session')
+        username = sessions.get(token)
+        with connect(request) as db:
+            user = {}
+            for row in (db.execute(
+                "SELECT username, age FROM users WHERE username = ?", [username]
+            )):
+                user = ({'username': row[0], 'age': row[1]})
+        return templates.TemplateResponse(
+            request=request, name='create_message.html', context={"logged_in": username is not None, 'user': user if user else None})
+
     @app.post('/create_message', response_class=HTMLResponse)
     def login(request: Request, message: str = Form('')):
         if message:

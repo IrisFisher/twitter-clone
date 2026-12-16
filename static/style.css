@@ -3,33 +3,24 @@
     font-family: helvetica;
 }
 
-img {
-    width: 30%; 
-    height: 30%;
-}
-
 ul {
   list-style-type: none;
   margin: 0;
   padding: 0;
   overflow: hidden;
-  background-color: #333333;
 }
 
 ul li {
+  font-size: 20px;
   float: left;
 }
 
 ul li a {
   display: block;
   color: white;
-  padding: 14px 16px;
   text-decoration: none;
 }
 
-ul li a:hover {
-  background-color: #111111;
-}
 
 .right{
   float: right;
@@ -46,8 +37,6 @@ ul li a:hover {
   /*font-family: "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;*/
   font-weight: 500;
   line-height: 6px;
-  margin-left: 20px;
-  margin-right: 20px;
   padding: 6px 12px;
 }
 
@@ -55,7 +44,7 @@ ul li a:hover {
   font-size: 20px;
 }
 
-#feed {
+.feed {
   align-items: left;
   display: flex;
   flex-direction: column;
@@ -67,13 +56,16 @@ h2 {
   display: flex;
   justify-content: left;
   align-items: left;
-  margin-left: 20px;
 }
 
 .space {
   font-size: 10px;
 }
 
+div {
+  margin-left: 20px;
+  margin-right: 20px;
+}
 
 label {display: block;}
 
@@ -88,7 +80,7 @@ input[type=text], select, input[type=password], textarea {
   box-sizing: border-box;
 }
 
-button[type=submit] {
+/*button[type=submit] {
   width: 100%;
   background-color: #333333;
   color: white;
@@ -102,9 +94,46 @@ button[type=submit] {
 
 button[type=submit]:hover {
   background-color: #333333;
+} */
+
+
+button[type=submit]{
+    width: 30%;
+    margin: 0px;
 }
 
 #post{
   height: 100px;
   box-sizing: border-box;
+}
+
+.pink_button {
+  background-color: #EA4C89;
+  border-radius: 8px;
+  border-style: none;
+  box-sizing: border-box;
+  color: #FFFFFF;
+  cursor: pointer;
+  display: inline-block;
+  font-family: "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 500;
+  height: 40px;
+  line-height: 20px;
+  list-style: none;
+  margin: 5px;
+  outline: none;
+  padding: 10px 16px;
+  position: relative;
+  text-align: center;
+  text-decoration: none;
+  transition: color 100ms;
+  vertical-align: baseline;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.pink_button:hover,
+.pink_button:focus {
+  background-color: #F082AC;
 }

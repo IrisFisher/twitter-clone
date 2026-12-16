@@ -1,6 +1,7 @@
 <!-- Extend base.html and add this page’s heading and content. -->
 {% extends 'base.html' %}
 {% block content %}
+<div #create_user>
 <h2>Create Account</h2>
 <form action="/create_user" method="post">
     <label>Username <input name="username" type="text"></label>
@@ -14,12 +15,13 @@
     {% elif passwords_dont_match == True %}
         <p>Passwords do not match.</p>
     {% else %}
-        <p> </p>
+        <p></p>
     {% endif %}
     </article>
-    <button type="submit">Sign up</button>
+    {% if bad_credentials == True %}
+    <p>Incorrect username or password.</p>
+    {% endif %}
+    <button class="pink_button" type="submit">Sign up</button>
+    {% endblock %}
 </form>
-{% if bad_credentials == True %}
-<p>Incorrect username or password.</p>
-{% endif %}
-{% endblock %}
+</div>

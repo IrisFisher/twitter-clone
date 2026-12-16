@@ -1,5 +1,18 @@
 <!-- Extend base.html and add this page’s heading and content. -->
 {% extends 'base.html' %}
 {% block content %}
-<h2>Create Message</h2>
+<h2>Your Feed</h2>
+<!-- <img src="static/bats_only.png" alt="Image of painted sign that says 'Bats only beyond this point.'" class="image"> -->
+    <div class="feed">
+    {% if logged_in == True %}
+    <article class="message">
+        <h4>{{user['username']}}</h4>
+        <form action="/create_message" method="post">
+        <textarea id="post" name="message" type="text" placeholder="Write something..."></textarea>
+        <button class="pink_button" type="submit">Post</button>
+        </form>
+    </article>
+    <p class="space"></p>
+    {% endif %}
+    </div>
 {% endblock %}
