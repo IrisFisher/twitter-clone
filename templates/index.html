@@ -1,15 +1,28 @@
 <!-- Extend base.html and add this page’s heading and content. -->
 {% extends 'base.html' %}
 {% block content %}
-<h2>Home</h2>
-<img src="static/bats_only.png" alt="Image of painted sign that says 'Bats only beyond this point.'" class="image">
+<h2>Your Feed</h2>
+<!-- <img src="static/bats_only.png" alt="Image of painted sign that says 'Bats only beyond this point.'" class="image"> -->
+    <div id="feed">
+    {% if logged_in == True %}
+    <article class="message">
+        <h4>{{user['username']}}</h4>
+        <form action="/create_message" method="post">
+        <textarea id="post" name="message" type="text" placeholder="Write something..."></textarea>
+        <button type="submit">Post</button>
+        </form>
+    </article>
+    <p class="space"></p>
+    {% endif %}
     {% for message in messages %}
-    <article data-message-id="{{message['message_id']}}">
+    <article class="message" data-message-id="{{message['message_id']}}">
+        <h4>{{message['author']}}</h4>
         <p>{{message['message']}} </p>
-        <p>
-            --{{message['author']}} ({{message['author_age']}}),
+        <p style="text-align:right">
             <time datetime="{{message['timestamp']}}">{{message['timestamp']}}</time>
         </p>
     </article>
+    <p class="space"></p>
     {% endfor %}
+    </div>
 {% endblock %}

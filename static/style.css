@@ -7,3 +7,104 @@ img {
     width: 30%; 
     height: 30%;
 }
+
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #333333;
+}
+
+ul li {
+  float: left;
+}
+
+ul li a {
+  display: block;
+  color: white;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+ul li a:hover {
+  background-color: #111111;
+}
+
+.right{
+  float: right;
+}
+
+/*<button class="button-2" role="button">Button 2</button>*/
+
+/* CSS */
+.message {
+  background-color: rgba(51, 51, 51, 0.05);
+  border-radius: 8px;
+  border-width: 0;
+  color: #333333;
+  /*font-family: "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;*/
+  font-weight: 500;
+  line-height: 6px;
+  margin-left: 20px;
+  margin-right: 20px;
+  padding: 6px 12px;
+}
+
+.message h4 {
+  font-size: 20px;
+}
+
+#feed {
+  align-items: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 300px;
+}
+
+h2 {
+  display: flex;
+  justify-content: left;
+  align-items: left;
+  margin-left: 20px;
+}
+
+.space {
+  font-size: 10px;
+}
+
+
+label {display: block;}
+
+input[type=text], select, input[type=password], textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  font-size: 16px;
+  display: inline-block;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+button[type=submit] {
+  width: 100%;
+  background-color: #333333;
+  color: white;
+  padding: 14px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  align-items: right;
+}
+
+button[type=submit]:hover {
+  background-color: #333333;
+}
+
+#post{
+  height: 100px;
+  box-sizing: border-box;
+}

@@ -1,5 +1,28 @@
 <!-- Extend base.html and add this page’s heading and content. -->
 {% extends 'base.html' %}
+{% block home %}
+<li><a href="/">Home</a></li>
+{% endblock %}
 {% block content %}
-<h2>Create User</h2>
+<h2>Create Account</h2>
+<form action="/create_user" method="post">
+    <label>Username <input name="username" type="text"></label>
+    <label>Password <input name="password" type="password"></label>
+    <label>Confirm password <input name="repassword" type="password"></label>
+    <article id="errors">
+    {% if user_in_use == True %}
+        <p>Sorry, that username is already taken. Please try another username.</p>
+    {% elif field_not_filled == True %}
+        <p>Please fill out every field.</p>
+    {% elif passwords_dont_match == True %}
+        <p>Passwords do not match.</p>
+    {% else %}
+        <p> </p>
+    {% endif %}
+    </article>
+    <button type="submit">Sign up</button>
+</form>
+{% if bad_credentials == True %}
+<p>Incorrect username or password.</p>
+{% endif %}
 {% endblock %}

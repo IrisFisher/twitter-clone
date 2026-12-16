@@ -1,5 +1,16 @@
 <!-- Extend base.html and add this page’s heading and content. -->
 {% extends 'base.html' %}
+{% block home %}
+<li><a href="/">Home</a></li>
+{% endblock %}
 {% block content %}
 <h2>Login</h2>
+<form action="/login" method="post">
+    <label>Username <input name="username" type="text"></label>
+    <label>Password <input name="password" type="password"></label>
+    <button type="submit">Log in</button>
+</form>
+{% if bad_credentials == True %}
+<p>Incorrect username or password.</p>
+{% endif %}
 {% endblock %}
