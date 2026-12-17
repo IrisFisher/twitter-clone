@@ -1,0 +1,49 @@
+<!-- Extend base.html and add this page’s heading and content. -->
+{% extends 'base.html' %}
+{% block content %}
+    <div class="margins">
+    <h2>Search Messages</h2>
+    <form class="search" action="/search" method="get">
+        <button id="search_button" class="pink_button" type="submit">Search</button>
+        <input id="search_bar" name="q" type="text" placeholder="Enter search term..."></input></li>
+    </form>
+    <p></p>
+    </div>
+    <div class="feed margins">
+    {% for message in messages %}
+    <article class="message" data-message-id="{{message['message_id']}}">
+        <!--{% if editing == message['message_id'] %}
+            <h4>{{message['author']}}</h4>
+            <form action="/complete_edit" method="post">
+                <ul>
+                    <input name="edited_message" type="text" value="{{message['message']}}"></input>
+                    <li><button type = "sumbit" class="edit" name="save_edit" value="{{message['message_id']}}">Save</button></li>
+                    <li><button type = "submit" class="edit" name="cancel_edit" value="{{message['message_id']}}">Cancel</button></li>
+                </ul>
+            </form>
+        {% else %}-
+            {% if message['author'] == user['username'] %}
+                <ul>
+                    <form action="/delete" method="post">
+                    <li><button class="delete" name="delete" value="{{message['message_id']}}">Delete</button></li>
+                    </form>
+
+                    <form action="/call_edit" method="post">
+                    <li><button class="edit" name="edit" value="{{message['message_id']}}">Edit</button></li>
+                    </form>
+                </ul>
+            {% endif %}-->
+            <h4>{{message['author']}}</h4>
+            <p>{{message['message']}} </p>
+            <p style="text-align:right">
+                <time datetime="{{message['timestamp']}}">{{message['timestamp']}}</time>
+                {% if message['edited_at'] %}
+                <time datetime="{{message['timestamp']}}">({{message['edited_at']}})</time>
+                {% endif %}
+            </p>
+        {% endif %}
+    </article>
+    <p class="space"></p>
+    {% endfor %}
+    </div>
+{% endblock %}

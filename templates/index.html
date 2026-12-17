@@ -1,24 +1,102 @@
 <!-- Extend base.html and add this page’s heading and content. -->
 {% extends 'base.html' %}
 {% block content %}
-<!-- <img src="static/bats_only.png" alt="Image of painted sign that says 'Bats only beyond this point.'" class="image"> -->
-     <!--<article class="message">
-        <h4>{{user['username']}}</h4>
-        <form action="/create_message" method="post">
-        <textarea id="post" name="message" type="text" placeholder="Write something..."></textarea>
-        <button type="submit">Post</button>
-        </form>
- </article> -->
-    <div class="feed">
+    <div class="feed margins">
     <h2>Your Feed</h2>
     {% for message in messages %}
     <article class="message" data-message-id="{{message['message_id']}}">
-        <h4>{{message['author']}}</h4>
-        <p>{{message['message']}} </p>
-        <p style="text-align:right">
-            <time datetime="{{message['timestamp']}}">{{message['timestamp']}}</time>
-        </p>
+        {% if editing[0] == 'message' and editing[1] == message['message_id'] %}
+            <h4>{{message['author']}}</h4>
+            <form action="/complete_edit" method="post">
+                <ul>
+                    <input name="edited_message" type="text" value="{{message['message']}}"></input>
+                    <li><button type = "sumbit" class="modify_ui" name="save_edit" value="message {{message['message_id']}}">Save</button></li>
+                    <li><button type = "submit" class="modify_ui" name="cancel_edit" value="message {{message['message_id']}}">Cancel</button></li>
+                </ul>
+            </form>
+        {% else %}
+            {% if message['author'] == user['username'] %}
+                <ul>
+                    <form action="/delete" method="post">
+                    <li><button class="modify_ui" name="delete" value="message {{message['message_id']}}">Delete</button></li>
+                    </form>
+
+                    <form action="/call_edit" method="post">
+                    <li><button class="modify_ui" name="edit" value="message {{message['message_id']}}">Edit</button></li>
+                    </form>
+                </ul>
+            {% endif %}
+            <div id="post">
+                <h4 id="author">{{message['author']}}</h4>
+                <p id="post_content">{{message['message']}}</p>
+            </div>
+            <p style="text-align:right">
+                <time datetime="{{message['timestamp']}}">{{message['timestamp']}}</time>
+                {% if message['edited_at'] %}
+                    <time datetime="{{message['timestamp']}}">({{message['edited_at']}})</time>
+                {% endif %}
+            </p>
+        {% endif %}
     </article>
+    
+
+    <div class="replies">
+    {% for reply in replies %}
+        {% if reply['reply_to'] == message['message_id']%}
+            <article class="reply" data-message-id="{{reply['reply_id']}}">
+                {% if editing[0] == 'reply' and editing[1] == reply['reply_id'] %}
+                    <h4>{{message['author']}}</h4>
+                    <form action="/complete_edit" method="post">
+                        <ul>
+                            <input name="edited_message" type="text" value="{{reply['message']}}"></input>
+                            <li><button type = "sumbit" class="modify_ui" name="save_edit" value="reply {{reply['reply_id']}}">Save</button></li>
+                            <li><button type = "submit" class="modify_ui" name="cancel_edit" value="reply {{reply['reply_id']}}">Cancel</button></li>
+                        </ul>
+                    </form>
+                {% else %}
+                    {% if reply['author'] == user['username'] %}
+                        <ul>
+                            <form action="/delete" method="post">
+                            <li><button class="modify_ui" name="delete" value="reply {{reply['reply_id']}}">Delete</button></li>
+                            </form>
+
+                            <form action="/call_edit" method="post">
+                            <li><button class="modify_ui" name="edit" value="reply {{reply['reply_id']}}">Edit</button></li>
+                            </form>
+                        </ul>
+                    {% endif %}
+                    <h4>{{reply['author']}}</h4>
+                    <p>{{reply['message']}} </p>
+                    <p style="text-align:right">
+                        <time datetime="{{reply['timestamp']}}">{{reply['timestamp']}}</time>
+                        {% if reply['edited_at'] %}
+                            <time datetime="{{reply['timestamp']}}">({{reply['edited_at']}})</time>
+                        {% endif %}
+                    </p>
+                {% endif %}
+            </article>
+            <p class="space"></p>
+        {% endif %}
+    {% endfor %}
+    {% if logged_in == True %}
+        {% if replying == message['message_id'] %}
+            <article class="reply" data-message-id="{{message['message_id']}}">
+                    <h4>{{user['username']}}</h4>
+                    <form action="/complete_reply" method="post">
+                        <ul>
+                            <input name="reply" type="text" placeholder="Write your reply..."></input>
+                            <li><button type = "sumbit" class="modify_ui" name="save_reply" value="{{message['message_id']}}">Save</button></li>
+                            <li><button type = "submit" class="modify_ui" name="cancel_reply" value="{{message['message_id']}}">Cancel</button></li>
+                        </ul>
+                    </form>
+            </article>
+        {% else %}
+            <form class="reply" action="/call_reply" method="post">
+                <button class="reply_button" name="reply" value="{{message['message_id']}}">Reply</button>
+            </form>
+        {% endif %}
+    {% endif %}
+    </div>
     <p class="space"></p>
     {% endfor %}
     </div>

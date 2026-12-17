@@ -1,7 +1,7 @@
 <!-- Extend base.html and add this page’s heading and content. -->
 {% extends 'base.html' %}
 {% block content %}
-<div #create_user>
+<div class="margins" id="create_user">
 <h2>Create Account</h2>
 <form action="/create_user" method="post">
     <label>Username <input name="username" type="text"></label>
@@ -21,7 +21,7 @@
     {% if bad_credentials == True %}
     <p>Incorrect username or password.</p>
     {% endif %}
-    <button class="pink_button" type="submit">Sign up</button>
+    <button class="pink_button long_button" type="submit">Sign up</button>
     {% endblock %}
 </form>
 </div>

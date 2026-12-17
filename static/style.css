@@ -1,21 +1,19 @@
 /* Add shared styles for your message board. */
 * {
     font-family: helvetica;
+    color:  rgb(43, 23, 23);
+
 }
 
 ul {
   list-style-type: none;
   margin: 0;
   padding: 0;
-  overflow: hidden;
 }
 
-ul li {
-  font-size: 20px;
-  float: left;
-}
 
 ul li a {
+  font-size: 20px;
   display: block;
   color: white;
   text-decoration: none;
@@ -29,15 +27,26 @@ ul li a {
 /*<button class="button-2" role="button">Button 2</button>*/
 
 /* CSS */
-.message {
-  background-color: rgba(51, 51, 51, 0.05);
+.message, .reply {
+  background-color: rgba(79, 28, 28, 0.05);
   border-radius: 8px;
   border-width: 0;
-  color: #333333;
-  /*font-family: "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;*/
   font-weight: 500;
   line-height: 6px;
   padding: 6px 12px;
+}
+
+
+.reply{
+    float:right;
+    margin-left: auto;
+    margin-top: 10px;
+    width: 70%;
+}
+
+
+form.reply, .space{
+  background-color: white !important;
 }
 
 .message h4 {
@@ -45,7 +54,6 @@ ul li a {
 }
 
 .feed {
-  align-items: left;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -53,21 +61,20 @@ ul li a {
 }
 
 h2 {
+  font-size: 30px;
   display: flex;
-  justify-content: left;
-  align-items: left;
+  justify-content: center;
+  align-items: center;
 }
 
 .space {
   font-size: 10px;
 }
 
-div {
+.margins {
   margin-left: 20px;
   margin-right: 20px;
 }
-
-label {display: block;}
 
 input[type=text], select, input[type=password], textarea {
   width: 100%;
@@ -80,24 +87,8 @@ input[type=text], select, input[type=password], textarea {
   box-sizing: border-box;
 }
 
-/*button[type=submit] {
-  width: 100%;
-  background-color: #333333;
-  color: white;
-  padding: 14px;
-  margin: 8px 0;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  align-items: right;
-}
 
-button[type=submit]:hover {
-  background-color: #333333;
-} */
-
-
-button[type=submit]{
+.long_button{
     width: 30%;
     margin: 0px;
 }
@@ -109,10 +100,42 @@ button[type=submit]{
 
 .pink_button {
   background-color: #EA4C89;
-  border-radius: 8px;
+  border-radius: 3px;
   border-style: none;
   box-sizing: border-box;
   color: #FFFFFF;
+  cursor: pointer;
+  display: inline-block;
+  font-family: "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 500;
+  height: 40px;
+  line-height: 20px;
+  list-style: none;
+  margin: 5px;
+  outline: none;
+  position: relative;
+  text-align: center;
+  text-decoration: none;
+  transition: color 100ms;
+  vertical-align: baseline;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.pink_button:hover,
+.pink_button:focus {
+  background-color: #F082AC;
+}
+
+.modify_ui {
+  float: right;
+  border-radius: 3px;
+  background-color: #e798b6;
+  border-style: none;
+  box-sizing: border-box;
+  font-size: 16px;
+  color: white;
   cursor: pointer;
   display: inline-block;
   font-family: "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -133,7 +156,63 @@ button[type=submit]{
   touch-action: manipulation;
 }
 
-.pink_button:hover,
-.pink_button:focus {
+.modify_ui {
   background-color: #F082AC;
+}
+
+.pink_button a, .pink_button button{
+    padding: 10px 16px;
+}
+
+
+.search {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+
+#search_button{
+  width: 20%;
+  float: left;
+
+}
+
+#search_bar{
+  height: 40px;
+  margin: 5px;
+  float: right;
+}
+
+.reply_button {
+  float: right;
+  border-radius: 3px;
+  border-radius: 3px;
+  background-color: #d9d2d5;
+  border-style: none;
+  box-sizing: border-box;
+  font-size: 16px;
+  color: #807a7d;
+  cursor: pointer;
+  display: inline-block;
+  font-family: "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 500;
+  height: 30px;
+  line-height: 20px;
+  list-style: none;
+  margin: 0px;
+  outline: none;
+  padding: 5px 25px;
+  position: relative;
+  text-align: center;
+  text-decoration: none;
+  transition: color 100ms;
+  vertical-align: baseline;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.reply_button:hover{
+  background-color: #beb8bb;;
 }

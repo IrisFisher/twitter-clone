@@ -1,7 +1,7 @@
 <!-- Extend base.html and add this page’s heading and content. -->
 {% extends 'base.html' %}
 {% block content %}
-<div>
+<div class="margins">
 <h2>Login</h2>
 <form action="/login" method="post">
     <label>Username <input name="username" type="text"></label>
@@ -10,7 +10,7 @@
     <p>Incorrect username or password.</p>
     {% endif %}
     <p></p>
-    <button class="pink_button" type="submit">Log in</button>
+    <button class="pink_button long_button" type="submit">Log in</button>
 </form>
 </div>
 {% endblock %}
