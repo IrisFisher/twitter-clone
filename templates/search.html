@@ -10,6 +10,7 @@
     <p></p>
     </div>
     <div class="feed margins">
+    {% if messages %}
     {% for message in messages %}
     <article class="message" data-message-id="{{message['message_id']}}">
         <!--{% if editing == message['message_id'] %}
@@ -45,5 +46,10 @@
     </article>
     <p class="space"></p>
     {% endfor %}
+    {% else %}
+    <article class = "message">
+    <h3>No matching messages found.</h4>
+    </article>
+    {% endif %}
     </div>
 {% endblock %}

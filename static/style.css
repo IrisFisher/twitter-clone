@@ -53,6 +53,10 @@ form.reply, .space{
   font-size: 20px;
 }
 
+p {
+  font-size: 16px;
+}
+
 .feed {
   display: flex;
   flex-direction: column;
@@ -93,10 +97,6 @@ input[type=text], select, input[type=password], textarea {
     margin: 0px;
 }
 
-#post{
-  height: 100px;
-  box-sizing: border-box;
-}
 
 .pink_button {
   background-color: #EA4C89;
