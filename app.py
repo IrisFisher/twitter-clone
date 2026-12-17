@@ -307,7 +307,7 @@ def create_app(database_path="social.db"):
 
     
     @app.post('/complete_reply', response_class=HTMLResponse)
-    def complete_edit(request: Request, reply: str = Form(''), save_reply: str = Form(''), cancel_reply: str = Form('')):
+    def complete_reply(request: Request, reply: str = Form(''), save_reply: str = Form(''), cancel_reply: str = Form('')):
         token = request.cookies.get('session')
         username = sessions.get(token)
         with connect(request) as db:
